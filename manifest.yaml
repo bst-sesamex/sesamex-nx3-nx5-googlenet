@@ -1,0 +1,111 @@
+# Model index of this branch: task -> model -> chip -> package directories, with per-file SHA256.
+# Used by tools/zoo.py (list / verify / smoke / bench / chain).
+schema_version: 1
+repo: sesamex-nx3-nx5-googlenet
+platform_group: nx3-nx5
+branch: bstnnx-8.3.1
+bstnnx:
+  version: 8.3.1
+  comp_version: 8.3.1-de1720ad
+runtime:
+  a1000:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.1.5
+    pybsnn: 0.2.0+0.13.0
+    os: 2.1.0_20261117-001338_371859
+  c1200:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.2.3
+    pybsnn: 0.2.0+0.13.0
+    os: V2.1.1_20261210-224245_391612
+license:
+  code: MIT
+  third_party:
+  - component: Model code and weights
+    source: pytorch/vision (torchvision)
+    url: https://github.com/pytorch/vision
+    license: BSD-3-Clause
+  - component: Training data
+    source: ImageNet-1k (non-commercial research use)
+    url: https://image-net.org/download
+    license: Non-commercial research
+conversion_inputs:
+  included:
+  - path: conversion/assets/googlenet/googlenet-1378be20.pth
+    size: 52147035
+    sha256: 1378be20a8e875cf1568b8a71654e704449655e34711a959a38b04fb34905cef
+  - path: conversion/assets/googlenet/googlenet.onnx
+    size: 26528313
+    sha256: 681e29e52ed9a0c64e4503f41b195a02da2871f38711c6ece147a907163edd86
+  not_included: []
+tasks:
+  classify:
+  - googlenet
+models:
+  googlenet:
+    task: classify
+    chips:
+      a1000:
+        parts:
+        - package: googlenet-a1000
+          stage: null
+          path: model/a1000/googlenet-a1000
+          config: conversion/configs/a1000/googlenet-a1000/classify.yaml
+          benchmark: benchmarks/a1000/googlenet-a1000/classify.md
+          model_uid: 138872106
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 6750211
+          files:
+            googlenet.ModelGraph.bin: bfad4020b9e4489129fac7775a1e6af2d8dad6419671103a7db2712247825c08
+            googlenet.ModelGraph.bin.txt: f9f55ecc3dc81ac44e66051fa8c3a246cb6d36961e4ed7f5a3b3e3d8443b4bd5
+            googlenet.meta: 407c4fc92187137e67c336cef5287207f434767af0ccc444808e6323e6aa4f04
+            googlenet.sdag.bin: 5700abe060ead60b3bc22d6f6f724e171790fbe617ec0bdcacd22f84bc6f2d3a
+            weights.bin: ec6ebf4e0aba82c2bc3f7938c70c9ca3702e930f156e0b06e0edcd591a38e090
+          board_status: supported
+      c1200:
+        parts:
+        - package: googlenet-c1200
+          stage: null
+          path: model/c1200/googlenet-c1200
+          config: conversion/configs/c1200/googlenet-c1200/classify.yaml
+          benchmark: benchmarks/c1200/googlenet-c1200/classify.md
+          model_uid: 3139636120
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 6748610
+          files:
+            googlenet.ModelGraph.bin: bfad4020b9e4489129fac7775a1e6af2d8dad6419671103a7db2712247825c08
+            googlenet.ModelGraph.bin.txt: f9f55ecc3dc81ac44e66051fa8c3a246cb6d36961e4ed7f5a3b3e3d8443b4bd5
+            googlenet.meta: ce1d0578fde1239f3264fe33df94615bbde746897c0e6ac955892f8822e39eb8
+            googlenet.sdag.bin: 7614c4fb207e5abff08a69ff95942c659aa3aa2286a5e63583251d54fcb87e35
+            weights.bin: 2d31a05d18708ba37ee760139d8066a0729319f609e7b17e08970cefbc93d04e
+          board_status: supported
