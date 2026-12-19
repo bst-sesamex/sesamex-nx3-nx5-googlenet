@@ -32,10 +32,10 @@ bstnnx_run --config configs/c1200/googlenet-c1200/classify.yaml
 
 ## 编译配置
 
-| 芯片 | 包目录 | 配置 | 浮点模型（`model_path`） | 随附 | 校准输入 |
+| 平台 | 包目录 | 配置 | 浮点模型（`model_path`） | 随附 | 校准输入 |
 |-|-|-|-|-|-|
-| A1000 | `googlenet-a1000` | [configs/a1000/googlenet-a1000/classify.yaml](configs/a1000/googlenet-a1000/classify.yaml) | `./assets/googlenet/googlenet.onnx` | 是 | 图像 `./calibration_images/googlenet` |
-| C1200 | `googlenet-c1200` | [configs/c1200/googlenet-c1200/classify.yaml](configs/c1200/googlenet-c1200/classify.yaml) | `./assets/googlenet/googlenet.onnx` | 是 | 图像 `./calibration_images/googlenet` |
+| NX-3000-D008-M | `googlenet-a1000` | [configs/a1000/googlenet-a1000/classify.yaml](configs/a1000/googlenet-a1000/classify.yaml) | `./assets/googlenet/googlenet.onnx` | 是 | 图像 `./calibration_images/googlenet` |
+| NX-5000-D016-M | `googlenet-c1200` | [configs/c1200/googlenet-c1200/classify.yaml](configs/c1200/googlenet-c1200/classify.yaml) | `./assets/googlenet/googlenet.onnx` | 是 | 图像 `./calibration_images/googlenet` |
 
 ## 输入格式
 

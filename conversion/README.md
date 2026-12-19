@@ -32,10 +32,10 @@ Paths in the scripts and configs are relative to `conversion/`; the export scrip
 
 ## Configs
 
-| Chip | Package | Config | Float model (`model_path`) | Shipped | Calibration input |
+| Platform | Package | Config | Float model (`model_path`) | Shipped | Calibration input |
 |-|-|-|-|-|-|
-| A1000 | `googlenet-a1000` | [configs/a1000/googlenet-a1000/classify.yaml](configs/a1000/googlenet-a1000/classify.yaml) | `./assets/googlenet/googlenet.onnx` | yes | images `./calibration_images/googlenet` |
-| C1200 | `googlenet-c1200` | [configs/c1200/googlenet-c1200/classify.yaml](configs/c1200/googlenet-c1200/classify.yaml) | `./assets/googlenet/googlenet.onnx` | yes | images `./calibration_images/googlenet` |
+| NX-3000-D008-M | `googlenet-a1000` | [configs/a1000/googlenet-a1000/classify.yaml](configs/a1000/googlenet-a1000/classify.yaml) | `./assets/googlenet/googlenet.onnx` | yes | images `./calibration_images/googlenet` |
+| NX-5000-D016-M | `googlenet-c1200` | [configs/c1200/googlenet-c1200/classify.yaml](configs/c1200/googlenet-c1200/classify.yaml) | `./assets/googlenet/googlenet.onnx` | yes | images `./calibration_images/googlenet` |
 
 ## Input format
 

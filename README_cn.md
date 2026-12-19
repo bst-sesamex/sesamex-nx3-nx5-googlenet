@@ -2,9 +2,9 @@
 
 # GoogLeNet
 
-适用平台为 NX-3（Kalos 开发板，A1000 芯片）和 NX-5（Aura 开发板，C1200 芯片）。
+适用平台为 **NX-3000-D008-M** 和 **NX-5000-D016-M**。
 
-GoogLeNet ImageNet-1k 图像分类（torchvision 权重）。模型由 BSTNNX 8.3.1 为黑芝麻 NX-3（A1000）与 NX-5（C1200）编译；本仓库提供编译后的模型包、Python 与 C++ 示例、转换配置和测试报告。
+GoogLeNet ImageNet-1k 图像分类（torchvision 权重）。模型由 BSTNNX 8.3.1 为这两个平台编译。本仓库提供编译后的模型包、Python 与 C++ 示例、转换配置和测试报告。
 
 ## 概述
 
@@ -26,7 +26,7 @@ GoogLeNet ImageNet-1k 图像分类（torchvision 权重）。模型由 BSTNNX 8.
 
 ## 支持的模型
 
-| 模型 | 任务 | 输入 | 段数 | NX-3（A1000）折算 FPS | NX-5（C1200）折算 FPS |
+| 模型 | 任务 | 输入 | 段数 | NX-3000-D008-M (FPS) | NX-5000-D016-M (FPS) |
 |-|-|-|-:|-:|-:|
 | `googlenet` | 图像分类 | 1x3x224x224 | 1 | [651.53](benchmarks/a1000/googlenet-a1000/classify.md) | [777.86](benchmarks/c1200/googlenet-c1200/classify.md) |
 
@@ -34,7 +34,7 @@ GoogLeNet ImageNet-1k 图像分类（torchvision 权重）。模型由 BSTNNX 8.
 
 ## 精度
 
-| 模型 | 评测集 | 指标 | FP32（ONNX Runtime） | NX-3（A1000）INT8 | NX-5（C1200）INT8 |
+| 模型 | 评测集 | 指标 | FP32（ONNX Runtime） | NX-3000-D008-M (INT8) | NX-5000-D016-M (INT8) |
 |-|-|-|-:|-:|-:|
 | `googlenet` | ImageNet-1k val（100 张） | Top-1 / Top-5 (%) | 57.0 / 77.0 | 55.0 / 78.0 | 55.0 / 78.0 |
 
@@ -42,10 +42,10 @@ INT8 结果为板端实测；FP32 参考为浮点 ONNX 模型在 ONNX Runtime �
 
 ## 模型包
 
-| 芯片 | 模型 | 包目录（按执行顺序） | 大小 | 编译配置 | 测试报告 |
+| 平台 | 模型 | 包目录（按执行顺序） | 大小 | 编译配置 | 测试报告 |
 |-|-|-|-:|-|-|
-| A1000 | `googlenet` | `googlenet-a1000` | 6.4 MiB | [1](conversion/configs/a1000/googlenet-a1000/classify.yaml) | [1](benchmarks/a1000/googlenet-a1000/classify.md) |
-| C1200 | `googlenet` | `googlenet-c1200` | 6.4 MiB | [1](conversion/configs/c1200/googlenet-c1200/classify.yaml) | [1](benchmarks/c1200/googlenet-c1200/classify.md) |
+| NX-3000-D008-M | `googlenet` | `googlenet-a1000` | 6.4 MiB | [1](conversion/configs/a1000/googlenet-a1000/classify.yaml) | [1](benchmarks/a1000/googlenet-a1000/classify.md) |
+| NX-5000-D016-M | `googlenet` | `googlenet-c1200` | 6.4 MiB | [1](conversion/configs/c1200/googlenet-c1200/classify.yaml) | [1](benchmarks/c1200/googlenet-c1200/classify.md) |
 
 模型包在本仓库 `model/<芯片>/<包目录>/` 下，克隆后可直接在板端使用。执行 `sh tools/verify.sh --chip <芯片> <模型>` 按 `manifest.yaml` 校验每个文件的 SHA256。
 
@@ -77,7 +77,7 @@ sh tools/install_pybsnn.sh "$PYBSNN_WHEEL"
 ```
 
 ```bash
-# 板端，在仓库根目录执行（在 A1000 平台上使用 --chip a1000）
+# 板端，在仓库根目录执行（在 NX-3000-D008-M 平台上使用 --chip a1000）
 python3 tools/zoo.py list
 sh tools/verify.sh --chip c1200 googlenet
 sh tools/run.sh googlenet --chip c1200
